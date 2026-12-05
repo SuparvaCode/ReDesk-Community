@@ -1,0 +1,66 @@
+{
+  "name": "redesk-community",
+  "version": "0.3.0",
+  "description": "Self-hosted attended remote support for Windows",
+  "author": "ReDesk Community contributors",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "worker": "wrangler dev --ip 127.0.0.1 --port 8787 --var LOCAL_DEV:true",
+    "deploy:worker": "wrangler deploy --config wrangler.deploy.toml",
+    "build:pages": "node scripts/build-pages.mjs",
+    "deploy:pages": "npm run build:pages && wrangler pages deploy --cwd pages --branch main",
+    "build:native": "node scripts/build-native.mjs",
+    "package:windows": "node scripts/configure-endpoint.mjs && npm run build:native && electron-builder --win --x64",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "wrangler": "4.171.0"
+  },
+  "overrides": {
+    "tar": "8.1.3"
+  },
+  "build": {
+    "appId": "org.redesk.community",
+    "productName": "ReDesk Community",
+    "directories": {
+      "output": "release"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "files": [
+      "desktop/*.cjs",
+      "desktop/endpoint.json",
+      "web/**",
+      "!web/_headers",
+      "LICENSE",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "desktop/native/ReDeskInput.exe",
+        "to": "ReDeskInput.exe"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "desktop/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "ReDesk-Community-Setup-${version}-${arch}.${ext}"
+    }
+  }
+}

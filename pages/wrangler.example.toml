@@ -1,0 +1,7 @@
+name = "your-pages-project"
+pages_build_output_dir = "../pages-out"
+compatibility_date = "2026-11-25"
+
+[[services]]
+binding = "SIGNAL"
+service = "your-signal-worker"

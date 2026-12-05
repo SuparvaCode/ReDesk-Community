@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#161719">
+  <script src="theme.js"></script>
+  <title>ReDesk Community</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-brand">
+      <button class="icon-button panel-toggle" id="panel-toggle" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-icon="panel"></i></button>
+      <a class="brand" href="#access" data-page="access"><img src="icon.png" alt="" width="21" height="21">ReDesk Community</a>
+    </div>
+    <div class="appbar-actions">
+      <button class="icon-button" id="menu-toggle" type="button" aria-label="App menu" aria-haspopup="menu" aria-expanded="false" command="toggle-popover" commandfor="app-menu" title="App menu"><i data-icon="more"></i></button>
+      <div class="app-menu" id="app-menu" popover="auto">
+        <div class="menu-actions" focusgroup="menu nomemory" aria-labelledby="menu-toggle">
+          <button type="button" data-page="new"><i data-icon="plus"></i>New connection <kbd class="shortcut" aria-hidden="true">Ctrl K</kbd></button>
+          <button type="button" data-page="history"><i data-icon="clock"></i>Recent sessions</button>
+          <hr>
+          <button type="button" data-page="settings"><i data-icon="sliders"></i>Settings <kbd class="shortcut" aria-hidden="true">Ctrl ,</kbd></button>
+          <button type="button" data-page="help"><i data-icon="help"></i>Help &amp; shortcuts</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="shell" data-page="access">
+    <aside class="sidebar" id="sidebar">
+      <button class="new-connection" type="button" data-page="new" aria-label="New connection" title="New connection"><i data-icon="plus"></i><span>New connection</span><kbd class="shortcut" aria-hidden="true">Ctrl K</kbd></button>
+      <nav class="sidebar-nav" aria-label="Workspace">
+        <button type="button" data-page="access" aria-label="Remote access" aria-current="page" title="Remote access"><i data-icon="layout"></i><span>Remote access</span></button>
+        <button type="button" data-page="history" aria-label="Recent sessions" title="Recent sessions"><i data-icon="clock"></i><span>Recent sessions</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button type="button" class="help-link" data-page="help" aria-label="Help and shortcuts" title="Help and shortcuts"><i data-icon="help"></i><span>Help &amp; shortcuts</span></button>
+        <button type="button" class="settings-link" data-page="settings" aria-label="Settings" title="Settings"><i data-icon="sliders"></i><span>Settings</span></button>
+        <div class="device-profile"><span class="profile-icon"><i data-icon="laptop"></i></span><span id="profile-title">Browser viewer</span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <main class="content" id="main">
+        <section data-view="access" aria-label="Remote access">
+          <header class="page-heading"><h1 tabindex="-1">Remote access</h1></header>
+          <div class="access-grid">
+            <section class="connect-panel" aria-labelledby="connect-heading">
+              <h2 id="connect-heading"><i data-icon="arrow-up-right"></i> Connect to a device</h2>
+              <form id="connect-form">
+                <label class="sr-only" for="join-address">Remote address</label>
+                <div class="connect-line">
+                  <div class="connect-field"><i data-icon="hash"></i><input id="join-address" type="text" inputmode="numeric" autocomplete="off" placeholder="10-digit address" aria-describedby="address-error" required></div>
+                  <button type="submit" class="button primary" id="connect">Connect <i data-icon="arrow-right"></i></button>
+                </div>
+                <label class="check-inline"><input type="checkbox" id="request-control" checked> Request keyboard and mouse control</label>
+                <p class="field-error" id="address-error" role="status" hidden></p>
+                <p class="connection-notice" id="service-notice" role="status"></p>
+              </form>
+            </section>
+            <section class="local-panel" id="host-card" hidden>
+              <h2><i data-icon="monitor"></i> Your address</h2>
+              <div class="address-box"><output id="address" aria-label="Your 10-digit ReDesk address">––– ––– ––––</output><button type="button" class="icon-button" id="copy-address" title="Copy address" aria-label="Copy address" disabled><i data-icon="copy"></i></button></div>
+              <p class="connection-notice" id="host-state" role="status"></p>
+            </section>
+            <section class="local-panel" id="install-card">
+              <h2><i data-icon="screen-up"></i> Share this computer</h2>
+              <p id="installer-hint">Use the Windows app to share your screen and approve incoming sessions.</p>
+              <a class="button secondary download" href="/download" id="installer"><i data-icon="download"></i> Download for Windows</a>
+            </section>
+          </div>
+
+          <section class="recent">
+            <header class="section-heading"><h2>Recent sessions</h2><button type="button" class="text-button" data-page="history">View history <i data-icon="chevron"></i></button></header>
+            <ul id="recent-list" class="history-list"></ul>
+          </section>
+        </section>
+
+        <section data-view="history" hidden>
+          <header class="page-heading heading-with-actions"><div><h1 tabindex="-1">Recent sessions</h1><p>Outgoing connections saved on this device.</p></div><button type="button" id="clear-history" class="button secondary">Clear history</button></header>
+          <ul id="full-history" class="history-list"></ul>
+        </section>
+
+        <section data-view="help" hidden>
+          <header class="page-heading"><h1 tabindex="-1">Help &amp; shortcuts</h1></header>
+          <article class="card help-card">
+            <h2>How do I connect?</h2><p>Ask the other person for the 10-digit address from their ReDesk desktop app. Send a request and wait for them to accept it.</p>
+            <hr>
+            <div class="desktop-help" hidden><h2>Desktop shortcuts</h2><p><kbd>Ctrl</kbd> <kbd>K</kbd> focuses the address field. <kbd>Ctrl</kbd> <kbd>,</kbd> opens Settings.</p><hr></div>
+            <h2>How do I stop sharing?</h2><p>Choose <strong>Stop sharing</strong> on the sharing bar or press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>F12</kbd> on the host computer.</p>
+            <hr>
+            <h2>Why is my connection failing?</h2><p>Check that the other computer is online and ReDesk is open. Some work networks, VPNs, and firewalls block direct connections.</p>
+          </article>
+        </section>
+
+        <section data-view="session" hidden>
+          <header class="page-heading session-heading">
+            <div><h1 id="session-title" tabindex="-1">Remote session</h1><p id="session-status" role="status">Connecting…</p></div>
+            <button class="button danger" type="button" id="end"><i data-icon="power"></i><span>End session</span></button>
+          </header>
+          <p id="verification" class="verification" hidden></p>
+          <div id="viewer-tools" class="session-tools" hidden>
+            <span id="access-label" class="small-state"><i data-icon="shield"></i>View only</span>
+            <button type="button" class="button secondary" id="control-toggle" aria-pressed="false"><i data-icon="keyboard"></i> Enable controls</button>
+            <button type="button" class="button secondary" id="sound-toggle" aria-pressed="false"><i data-icon="volume"></i> Unmute</button>
+            <button type="button" class="button secondary" id="fullscreen" title="Full screen" aria-label="Full screen"><i data-icon="expand"></i></button>
+          </div>
+          <div id="viewer" class="viewer" hidden><video id="video" tabindex="0" aria-label="Remote desktop stream" autoplay playsinline muted></video></div>
+          <section id="host-tools" class="card host-tools" hidden>
+            <h2>Session permissions</h2><p>You can revoke access while sharing.</p>
+            <div id="live-permissions"></div>
+          </section>
+          <section id="exchange" class="card exchange" hidden>
+            <div id="text-tool" hidden><h2>Share a text snippet</h2><form id="text-form" class="setting-form"><input id="send-text" aria-label="Text to share" placeholder="Text to share" maxlength="16384" required><button class="button secondary" type="submit">Send</button></form><div id="received-text" class="received-text" hidden><output id="received-value"></output><button type="button" class="button secondary" id="copy-text">Copy</button></div></div>
+            <div id="file-tool" hidden><h2>Transfer files</h2><label class="file-control">Choose a file<input id="send-file" type="file"></label><p id="file-status" role="status"></p><button type="button" class="button secondary" id="accept-file" hidden>Save file</button><button type="button" class="button secondary" id="decline-file" hidden>Decline</button></div>
+          </section>
+        </section>
+      </main>
+      <footer class="statusbar"><span><i data-icon="lock"></i> Encrypted WebRTC sessions</span></footer>
+    </div>
+  </div>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <header class="dialog-heading">
+      <h1 id="settings-title">Settings</h1>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close settings" title="Close settings" autofocus><i data-icon="close"></i></button></form>
+    </header>
+    <div class="settings-content">
+      <section class="settings-section">
+        <h2>Appearance</h2>
+        <div class="setting-row">
+          <div><strong id="theme-label">Theme</strong><p id="system-scheme"></p></div>
+          <div class="theme-control" role="radiogroup" aria-labelledby="theme-label">
+            <label><input name="theme" type="radio" value="system" checked><span><i data-icon="monitor"></i> System</span></label>
+            <label><input name="theme" type="radio" value="light"><span><i data-icon="sun"></i> Light</span></label>
+            <label><input name="theme" type="radio" value="dark"><span><i data-icon="moon"></i> Dark</span></label>
+          </div>
+        </div>
+      </section>
+      <section class="settings-section">
+        <h2>Identity</h2>
+        <form id="name-form" class="setting-row">
+          <div><label for="display-name">Display name</label><p>Shown to the person receiving your request.</p></div>
+          <div class="setting-form"><input type="text" id="display-name" maxlength="36" autocomplete="off" required><button class="button secondary" type="submit">Save</button></div>
+        </form>
+        <p class="setting-feedback" id="name-feedback" role="status" hidden></p>
+      </section>
+      <section class="settings-section" id="host-settings" hidden>
+        <h2>Incoming sessions</h2>
+        <label class="setting-row">
+          <span><strong id="availability-label">Accept requests</strong><small id="availability-description">Let others send a request to your address.</small></span>
+          <input id="availability" type="checkbox" role="switch" aria-labelledby="availability-label" aria-describedby="availability-description" checked>
+        </label>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="request-dialog" aria-labelledby="request-title">
+    <form method="dialog" id="request-form">
+      <span class="dialog-symbol"><i data-icon="monitor"></i></span>
+      <h1 id="request-title">Incoming request</h1>
+      <p><strong id="guest-name"></strong> is requesting <span id="requested-access"></span>.</p>
+      <label for="display-list" class="display-label">Display to share</label>
+      <select id="display-list" required></select>
+      <fieldset id="request-permissions"><legend>Allow during this session</legend></fieldset>
+      <div class="dialog-actions">
+        <button type="submit" class="button secondary" value="decline" formnovalidate autofocus>Decline</button>
+        <button type="submit" id="allow-request" class="button primary" value="allow">Share screen <i data-icon="arrow-right"></i></button>
+      </div>
+    </form>
+  </dialog>
+  <p role="status" class="toast" id="toast" hidden></p>
+</body>
+</html>
